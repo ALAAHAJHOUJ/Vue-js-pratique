@@ -26,7 +26,7 @@ import { ref } from "vue";
 
 
 <template>
-    <div @click  id="mee">
+    <div  id="mee">
          {{ref1}}
     </div>
 

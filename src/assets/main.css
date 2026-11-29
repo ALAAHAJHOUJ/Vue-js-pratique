@@ -16,7 +16,22 @@ body{
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 40px;
-  width: 380px;
-  height:380px
+  width:100%;
+  column-gap: 20px;
+  height: 100%;
+  flex-direction: column;
+}
+
+
+#me111{
+  display: grid;
+  grid-template-columns: repeat(3,100px);
+  grid-template-rows: repeat(2,50px);
+  row-gap: 10px;
+  
+}
+
+
+.element1{
+  transform-origin: center bottom;
 }
