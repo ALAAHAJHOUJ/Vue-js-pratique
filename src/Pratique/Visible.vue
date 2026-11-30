@@ -38,28 +38,15 @@ const chercher=()=>{
     }
 }
 
-function Classes(){
-    class User{
-        constructor(username,password){
-            this.password=password;
-            this.username=username;
-        }
-    }
 
-    const Aux=[]
-    for(let i=0;i<10;i++){
-        Aux.push(new User(`User:${i+1}`,`2001HAJHOUJ`))
-    }
 
-    console.log(Aux)
-}
 
 </script>
 
 
 <template>
    {{valeur1}}
-   <div ref="ref2" @click="Classes" class="class1">
+   <div ref="ref2"  class="class1">
       <div v-for="element in Liste" :key="element" @click="()=>{Afficher(element)}"  class="bg-green-500 ele text-white rounded-[10px] flex justify-center items-center">
          {{element}}
       </div>

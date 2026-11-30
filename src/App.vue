@@ -2,7 +2,7 @@
 
 
 import Comp1 from './Folder1/App9817.vue'
-import Comp2 from './Pratique/Visible.vue'
+import Comp2 from './Pratique/Comp888.vue'
 
 
 </script>
