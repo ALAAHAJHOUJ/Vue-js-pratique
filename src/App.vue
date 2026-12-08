@@ -5,10 +5,18 @@ import Comp1 from './Folder1/App9817.vue'
 import Comp2 from './Pratique/Comp888.vue'
 
 
+const Liste=["/inscription","/tester77","/tester","/Login","/ListeRecttes"]
+
 </script>
 
 <template>
-   <Comp2></Comp2>
+   <div class="w-full flex justify-center items-center gap-3.5 flex-wrap mb-3">
+     <router-link class="bg-blue-400 hover:bg-blue-200 text-white rounded-[10px] w-[120px] h-[50px] flex justify-center items-center" v-for="element of Liste" :key="element" :to="element">
+       {{element}}
+     </router-link>
+   </div>
+  
+   <router-view />
 </template>
 
 
