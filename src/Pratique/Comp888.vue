@@ -48,11 +48,11 @@ const Envoyer=async()=>{
 
 
 <template>
-   <div id="me" class="border-[1px] border-[#acacac] w-[400px] h-[500px]  rounded-[10px] overflow-hidden">
+   <div id="me" style="box-shadow: 0px -2px 23px 5px rgba(0, 0, 0, 0.25)" class="border-[1px] border-[#acacac] w-[400px] h-[500px]  rounded-[10px] overflow-hidden">
        <div class="w-full bg-[#39659F] flex justify-center items-center text-white text-[40px]">Inscription</div>
        <div class="w-full bg-[#F2EDED] flex justify-start flex-col items-center gap-3 box-border pt-[70px]">
            <input ref="element1" type="text" class="border-[1px] border-[#C1BABA] w-[70%] h-[50px] rounded-[10px] box-border pl-3 placeholder:text-[#aea8a8]" placeholder="Entrer votre Username">
-           <input ref="element2" type="text" class="border-[1px] border-[#C1BABA] w-[70%] h-[50px] rounded-[10px] box-border pl-3 placeholder:text-[#aea8a8]" placeholder="Entrer votre Password">
+           <input ref="element2" type="password" class="border-[1px] border-[#C1BABA] w-[70%] h-[50px] rounded-[10px] box-border pl-3 placeholder:text-[#aea8a8]" placeholder="Entrer votre Password">
            <div class="w-full flex justify-center items-center gap-6">
                 <label>
                     <input class="me121"  type="radio" name="choix" value="User" checked>
