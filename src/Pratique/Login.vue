@@ -84,7 +84,7 @@ onMounted(()=>{
    
    <div id="me" class="border-[1px] class1 border-[#acacac] w-[400px] h-[500px]   rounded-[10px] overflow-hidden">
        <div class="w-full bg-[#39659F]  flex justify-center items-center text-white text-[40px]">Login</div>
-       <div class="w-full bg-[#F2EDED] flex justify-start flex-col items-center gap-3 box-border pt-[70px]">
+       <div class="w-full bg-[#F2EDED] flex justify-center flex-col items-center gap-3 box-border ">
            <input  ref="element1" type="text" class="border-[1px] border-[#C1BABA] w-[70%] h-[50px] rounded-[10px] box-border pl-3 placeholder:text-[#aea8a8]" placeholder="Entrer votre Username">
            <span class="text-red-500">
               {{Errors.champs1!=undefined?Errors.champs1:""}}
