@@ -19,6 +19,7 @@ const horizontale={
 
 const Deplacer=(nbElements,X,Y)=>{
    
+
 }
 
 const Commencer=()=>{
@@ -34,6 +35,7 @@ const Commencer=()=>{
 
 
    setInterval(() => {
+      let Head=false
       if(finis) return
       if(positionX<0||positionY<0||positionX>=400||positionY>=400) {
          finis=true
@@ -51,27 +53,44 @@ const Commencer=()=>{
                 positionY-=20
             }
             ref1.value.style.top=`${positionY}px`
-            if(positionX==objet.foodX && positionY==objet.foodY){  //un nombre entier entre 20 et 360
+            if(positionX==objet.foodX && positionY==objet.foodY){
+                Head=true
                 objet.foodX=Math.floor(Math.random()*9+1)*20
                 objet.foodY=Math.floor(Math.random()*9+1)*20
                 const element11=document.createElement("div")
                 element11.className="w-[20px] h-[20px] bg-red-500 absolute"
-                element11.style.left=`${SauvX}px`
-                element11.style.top=`${SauvY}px`
-                Aux11.push({positionX:SauvX,positionY:SauvY,element:element11})
+
+
+
+                Aux11.push({positionX:Aux11.length==0?SauvX:Aux11[Aux11.length-1]?.positionX,
+                positionY:Aux11.length==0?SauvY:Aux11[Aux11.length-1]?.positionY,
+                element:element11})
+                
+                element11.style.left=`${Aux11.length==0?SauvX:Aux11[Aux11.length-1]?.positionX}px`
+                element11.style.top=`${Aux11.length==0?SauvY:Aux11[Aux11.length-1]?.positionY}px`
                 ref11.value.appendChild(element11)
                 
-
+               
             }
 
-            if(Aux11.length){
+            if(Aux11.length!=0){
+
+                for(let i=Aux11.length-1;i>0;i--){ 
+                    if(Head==true && i==Aux11.length-1) continue;
+
+
+                        Aux11[i].positionX=Aux11[i-1].positionX
+                        Aux11[i].positionY=Aux11[i-1].positionY
+                        Aux11[i].element.style.left=`${Aux11[i].positionX}px`
+                        Aux11[i].element.style.top=`${Aux11[i].positionY}px`
+                }
+
                 Aux11[0].positionX=SauvX
                 Aux11[0].positionY=SauvY
-                Aux11[0].element.style.left=`${ Aux11[0].positionX}px`
-                Aux11[0].element.style.top=`${ Aux11[0].positionY}px`
-            }
-            
+                Aux11[0].element.style.left=`${Aux11[Aux11.length-1].positionX}px`
+                Aux11[0].element.style.top=`${Aux11[Aux11.length-1].positionY}px`
 
+            }
 
             ref22.value.style.left=`${objet.foodX}px`
             ref22.value.style.top=`${objet.foodY}px`
@@ -87,26 +106,46 @@ const Commencer=()=>{
             }
             ref1.value.style.left=`${positionX}px`
             if(positionX==objet.foodX && positionY==objet.foodY){
+                Head=true
                 objet.foodX=Math.floor(Math.random()*9+1)*20
                 objet.foodY=Math.floor(Math.random()*9+1)*20
                 const element11=document.createElement("div")
                 element11.className="w-[20px] h-[20px] bg-red-500 absolute"
-                element11.style.left=`${SauvX}px`
-                element11.style.top=`${SauvY}px`
-                Aux11.push({positionX:SauvX,positionY:SauvY,element:element11})
+
+
+                
+                Aux11.push({positionX:Aux11.length==0?SauvX:Aux11[Aux11.lenght-1]?.positionX,
+                positionY:Aux11.length==0?SauvY:Aux11[Aux11.lenght-1]?.positionY,
+                element:element11})
+
+                element11.style.left=`${Aux11.length==0?SauvX:Aux11[Aux11.lenght-1]?.positionX}px`
+                element11.style.top=`${Aux11.length==0?SauvY:Aux11[Aux11.lenght-1]?.positionY}px`
                 ref11.value.appendChild(element11)
-               
+                
             }
 
-            
-            
-            if(Aux11.length){
+
+            if(Aux11.length!=0){
+
+                for(let i=Aux11.length-1;i>0;i--){ 
+                    if(Head==true && i==Aux11.length-1) continue;
+                    
+                    Aux11[i].positionX=Aux11[i-1].positionX
+                    Aux11[i].positionY=Aux11[i-1].positionY
+                    Aux11[i].element.style.left=`${Aux11[i].positionX}px`
+                    Aux11[i].element.style.top=`${Aux11[i].positionY}px`
+                }
+
                 Aux11[0].positionX=SauvX
                 Aux11[0].positionY=SauvY
-                Aux11[0].element.style.left=`${ Aux11[0].positionX}px`
-                Aux11[0].element.style.top=`${ Aux11[0].positionY}px`
+                Aux11[0].element.style.left=`${Aux11[Aux11.length-1].positionX}px`
+                Aux11[0].element.style.top=`${Aux11[Aux11.length-1].positionY}px`
+
             }
 
+
+            
+            
             ref22.value.style.left=`${objet.foodX}px`
             ref22.value.style.top=`${objet.foodY}px`
         }
@@ -148,7 +187,7 @@ onMounted(()=>{
         </div>
 
 
-        <div ref="ref22" class="w-[20px] h-[20px] bg-green-400 absolute -z-10 top-[360px] left-[360px] border-black border">
+        <div ref="ref22" class="w-[20px] h-[20px] bg-green-400 absolute -z-10 top-[360px] left-[360px]">
 
         </div>
     </div>

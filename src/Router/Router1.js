@@ -9,6 +9,9 @@ import Tester5 from '../Pratique/Routa5.vue'
 import Comp1 from '../Pratique888/Comp1.vue'
 import Tester11 from '../Pratique/Tester.vue'
 import Game from '../Pratique888/Game.vue'
+import Tester666 from '../Pratique888/Tester11.vue'
+
+
 
 const router = createRouter({
   history: createWebHistory(),
@@ -22,7 +25,8 @@ const router = createRouter({
     { path:'/tester77',component:Tester5},
     { path:'/Comp1',component:Comp1},
     { path:'/Tester22',component:Tester11},
-    { path:'/Game',component:Game}
+    { path:'/Game',component:Game},
+    { path:'/Tester999',component:Tester666}
   ]
 })
 
