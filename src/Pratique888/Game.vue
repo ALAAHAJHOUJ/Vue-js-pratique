@@ -163,8 +163,6 @@ const Commencer=()=>{
 }
 
 onMounted(()=>{
-    const ActiveX=false
-    const ActiveY=true
 
     window.addEventListener("keydown",(e)=>{
         if(e.key=="ArrowUp"){
