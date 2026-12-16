@@ -163,22 +163,32 @@ const Commencer=()=>{
 }
 
 onMounted(()=>{
+    const ActiveX=false
+    const ActiveY=true
+
     window.addEventListener("keydown",(e)=>{
         if(e.key=="ArrowUp"){
+            if(verticale.status==true) return 
             horizontale.status=false;
             verticale.status=true;
             verticale.bas=false
+
         }else if(e.key=="ArrowDown"){
+            if(verticale.status==true) return 
             horizontale.status=false;
             verticale.status=true;
             verticale.bas=true
+
         }else if(e.key=="ArrowRight"){
+            if(horizontale.status==true) return 
             horizontale.status=true;
             verticale.status=false;
             horizontale.droite=true
+
         }else if(e.key=="ArrowLeft"){
+            if(horizontale.status==true) return 
             horizontale.status=true;
-            verticale.status=false;
+            verticale.status=false
             horizontale.droite=false
         }
     })
