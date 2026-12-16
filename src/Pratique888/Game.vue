@@ -5,6 +5,7 @@ import { onMounted, ref } from "vue";
 const ref1=ref()
 const ref11=ref()
 const ref22=ref()
+let Aux77;
 
 const verticale={
     status:false,
@@ -34,8 +35,8 @@ const Commencer=()=>{
 
 
 
-   setInterval(() => {
-      let Head=false
+   Aux77=setInterval(() => {
+      
       if(finis) return
       if(positionX<0||positionY<0||positionX>=400||positionY>=400) {
          finis=true
@@ -54,20 +55,24 @@ const Commencer=()=>{
             }
             ref1.value.style.top=`${positionY}px`
             if(positionX==objet.foodX && positionY==objet.foodY){
-                Head=true
+                
+
+
                 objet.foodX=Math.floor(Math.random()*9+1)*20
                 objet.foodY=Math.floor(Math.random()*9+1)*20
+
+
                 const element11=document.createElement("div")
-                element11.className="w-[20px] h-[20px] bg-red-500 absolute"
-
-
+                
 
                 Aux11.push({positionX:Aux11.length==0?SauvX:Aux11[Aux11.length-1]?.positionX,
                 positionY:Aux11.length==0?SauvY:Aux11[Aux11.length-1]?.positionY,
                 element:element11})
                 
+                element11.className="w-[20px] h-[20px] bg-red-500 absolute"
                 element11.style.left=`${Aux11.length==0?SauvX:Aux11[Aux11.length-1]?.positionX}px`
                 element11.style.top=`${Aux11.length==0?SauvY:Aux11[Aux11.length-1]?.positionY}px`
+
                 ref11.value.appendChild(element11)
                 
                
@@ -75,20 +80,22 @@ const Commencer=()=>{
 
             if(Aux11.length!=0){
 
-                for(let i=Aux11.length-1;i>0;i--){ 
-                    if(Head==true && i==Aux11.length-1) continue;
-
-
+                for(let i=Aux11.length-1;i>0;i--)
+                {       
+                        
                         Aux11[i].positionX=Aux11[i-1].positionX
                         Aux11[i].positionY=Aux11[i-1].positionY
                         Aux11[i].element.style.left=`${Aux11[i].positionX}px`
                         Aux11[i].element.style.top=`${Aux11[i].positionY}px`
+                        
                 }
 
                 Aux11[0].positionX=SauvX
                 Aux11[0].positionY=SauvY
-                Aux11[0].element.style.left=`${Aux11[Aux11.length-1].positionX}px`
-                Aux11[0].element.style.top=`${Aux11[Aux11.length-1].positionY}px`
+                Aux11[0].element.style.left=`${Aux11[0].positionX}px`
+                Aux11[0].element.style.top=`${Aux11[0].positionY}px`
+
+
 
             }
 
@@ -106,7 +113,7 @@ const Commencer=()=>{
             }
             ref1.value.style.left=`${positionX}px`
             if(positionX==objet.foodX && positionY==objet.foodY){
-                Head=true
+                
                 objet.foodX=Math.floor(Math.random()*9+1)*20
                 objet.foodY=Math.floor(Math.random()*9+1)*20
                 const element11=document.createElement("div")
@@ -117,29 +124,31 @@ const Commencer=()=>{
                 Aux11.push({positionX:Aux11.length==0?SauvX:Aux11[Aux11.lenght-1]?.positionX,
                 positionY:Aux11.length==0?SauvY:Aux11[Aux11.lenght-1]?.positionY,
                 element:element11})
-
+                
                 element11.style.left=`${Aux11.length==0?SauvX:Aux11[Aux11.lenght-1]?.positionX}px`
                 element11.style.top=`${Aux11.length==0?SauvY:Aux11[Aux11.lenght-1]?.positionY}px`
                 ref11.value.appendChild(element11)
                 
-            }
+            } 
 
 
             if(Aux11.length!=0){
 
                 for(let i=Aux11.length-1;i>0;i--){ 
-                    if(Head==true && i==Aux11.length-1) continue;
+                    
                     
                     Aux11[i].positionX=Aux11[i-1].positionX
                     Aux11[i].positionY=Aux11[i-1].positionY
                     Aux11[i].element.style.left=`${Aux11[i].positionX}px`
                     Aux11[i].element.style.top=`${Aux11[i].positionY}px`
+
+                    
                 }
 
                 Aux11[0].positionX=SauvX
                 Aux11[0].positionY=SauvY
-                Aux11[0].element.style.left=`${Aux11[Aux11.length-1].positionX}px`
-                Aux11[0].element.style.top=`${Aux11[Aux11.length-1].positionY}px`
+                Aux11[0].element.style.left=`${Aux11[0].positionX}px`
+                Aux11[0].element.style.top=`${Aux11[0].positionY}px`
 
             }
 
@@ -175,11 +184,15 @@ onMounted(()=>{
     })
 })
 
+const Arreter=()=>{
+  clearInterval(Aux77)
+}
+
 </script>
 
 
 <template>
-
+    <button @click="Arreter"  class="bg-red-500 hover:bg-red-200 cursor-pointer text-white rounded-[10px] p-4 mb-3">Arreter</button>
     <button  @click="Commencer" class="bg-blue-500 rounded-[10px] text-white p-4 mb-3 hover:bg-blue-200 cursor-pointer">Start</button>
     <div class="bg-black w-[400px] overflow-hidden h-[400px] relative z-10" ref="ref11">
         <div ref="ref1" class="w-[20px] h-[20px] bg-red-500 absolute">
