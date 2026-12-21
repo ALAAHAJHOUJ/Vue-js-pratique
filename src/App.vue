@@ -5,7 +5,7 @@ import Comp1 from './Folder1/App9817.vue'
 import Comp2 from './Pratique/Comp888.vue'
 
 
-const Liste=["/inscription","/tester77","/tester","/Login","/ListeRecttes","/Game","/ListeExemple7771"]
+const Liste=["/inscription","/tester77","/tester","/Login","/ListeRecttes","/Game","/Game1000"]
 
 </script>
 

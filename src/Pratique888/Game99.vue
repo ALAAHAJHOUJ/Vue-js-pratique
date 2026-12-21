@@ -17,19 +17,24 @@ const Liste=ref([{id:1,positionX:0,positionY:0}])
     }
 
 
-const commencer=()=>{
-
-
     let positionX=0
     let positionY=0
 
+const commencer=()=>{
+
+
+
     interval=setInterval(() => {
-         /*if(Liste.value.length==2)
+           if(Liste.value.length>=2)
             {
-                console.log(Liste.value.length)
-                Liste.value[1].positionX=positionX;
-                Liste.value[1].positionY=positionY;
-            }*/
+             
+                
+                for(let i=Liste.value.length-1;i>=1;i--){
+                    Liste.value[i].positionX=Liste.value[i-1].positionX;
+                    Liste.value[i].positionY=Liste.value[i-1].positionY;
+                }
+            }
+
          if(finito==true) return 
          if(Depl.horizontale.status){
              if(Depl.horizontale.droite){
@@ -51,7 +56,7 @@ const commencer=()=>{
              Liste.value[0].positionY=positionY
          }
          console.log("X:"+positionX+",Y:"+positionY)
-    }, 500);
+    }, 100);
 }
 
 
@@ -74,23 +79,30 @@ onMounted(()=>{
         
     })
 
+
     let faire=true
 
     window.addEventListener("keydown",(e)=>{
-       
+      
         if(e.key==" "){
-            if(Liste.value.length==1)
-              Liste.value.push({positionX:0,positionY:0,id:2})
-            else 
+              e.preventDefault()
               Liste.value.push({
                 id:Liste.value[Liste.value.length-1].id+1,
-                positionX:  Liste.value[Liste.value.length-1].positionX+20,
-                positionY:  Liste.value[Liste.value.length-1].positionY+20
+                positionX:Liste.value[Liste.value.length-1].positionX,
+                positionY:Liste.value[Liste.value.length-1].positionY
               })
             faire=false
             
         }
     })
+
+    window.addEventListener("keydown",(e)=>{
+         if(e.key=="F5"){
+            window.location.reload()
+         }
+    })
+
+    
 })
 
 const Arreter=()=>{

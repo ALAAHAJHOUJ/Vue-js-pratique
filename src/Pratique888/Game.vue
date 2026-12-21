@@ -197,6 +197,12 @@ onMounted(()=>{
             horizontale.droite=false
         }
     })
+
+    window.addEventListener("keydown",(e)=>{
+            if(e.key==" ")
+            e.preventDefault()
+
+    })
 })
 
 const Arreter=()=>{
