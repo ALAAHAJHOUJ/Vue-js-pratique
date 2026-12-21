@@ -35,3 +35,8 @@ body{
 .element1{
   transform-origin: center bottom;
 }
+
+
+#ele{
+   outline: none;
+}

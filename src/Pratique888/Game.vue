@@ -6,6 +6,7 @@ const ref1=ref()
 const ref11=ref()
 const ref22=ref()
 let Aux77;
+let exe=true
 
 const verticale={
     status:false,
@@ -22,6 +23,8 @@ const Deplacer=(nbElements,X,Y)=>{
    
 
 }
+
+
 
 const Commencer=()=>{
    let positionX=0
@@ -159,12 +162,16 @@ const Commencer=()=>{
             ref22.value.style.top=`${objet.foodY}px`
         }
      
+       exe=true
    }, 100);
 }
 
 onMounted(()=>{
+    
 
     window.addEventListener("keydown",(e)=>{
+        if(exe==false) return 
+        exe=false
         if(e.key=="ArrowUp"){
             if(verticale.status==true) return 
             horizontale.status=false;

@@ -10,7 +10,9 @@ import Comp1 from '../Pratique888/Comp1.vue'
 import Tester11 from '../Pratique/Tester.vue'
 import Game from '../Pratique888/Game.vue'
 import Tester666 from '../Pratique888/Tester11.vue'
-
+import Clavier11 from '../Pratique888/Clavier.vue'
+import Game999 from '../Pratique888/Game99.vue'
+import Liste66 from '../Pratique888/Tester888.vue'
 
 
 const router = createRouter({
@@ -26,7 +28,10 @@ const router = createRouter({
     { path:'/Comp1',component:Comp1},
     { path:'/Tester22',component:Tester11},
     { path:'/Game',component:Game},
-    { path:'/Tester999',component:Tester666}
+    { path:'/Tester999',component:Tester666},
+    { path:'/Clavier11',component:Clavier11},
+    { path:'/Game1000',component:Game999},
+    { path:'/ListeExemple7771',component:Liste66}
   ]
 })
 

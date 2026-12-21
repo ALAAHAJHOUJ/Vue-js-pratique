@@ -89,7 +89,7 @@ onMounted(()=>{
            <span class="text-red-500">
               {{Errors.champs1!=undefined?Errors.champs1:""}}
            </span>
-           <input ref="element2" type="text" class="border-[1px] border-[#C1BABA] w-[70%] h-[50px] rounded-[10px] box-border pl-3 placeholder:text-[#aea8a8]" placeholder="Entrer votre Password">
+           <input ref="element2" type="password" class="border-[1px] border-[#C1BABA] w-[70%] h-[50px] rounded-[10px] box-border pl-3 placeholder:text-[#aea8a8]" placeholder="Entrer votre Password">
            <span class="text-red-500">
               {{Errors.champs2!=undefined?Errors.champs2:""}}
            </span>
